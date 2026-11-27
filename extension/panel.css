@@ -1,0 +1,206 @@
+/* ===== 右側面板：Apple 2026「液態玻璃」風格 ===== */
+#cc-scribe-panel {
+  position: fixed; top: 80px; right: 16px; z-index: 99999;
+  width: 340px; max-height: 65vh; display: flex; flex-direction: column;
+  overflow: hidden; border-radius: 22px;
+  color: rgba(255,255,255,.92);
+  font: 14px/1.5 -apple-system, "SF Pro Text", "PingFang TC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* 玻璃：深色半透明＋強背景模糊，壓在任何影片上都看得清楚 */
+  background: linear-gradient(180deg, rgba(58,58,64,.55) 0%, rgba(28,28,32,.62) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  /* 上緣反光、細白邊、柔和浮起陰影 */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 0 0 .5px rgba(255,255,255,.18),
+    0 0 0 .5px rgba(0,0,0,.4),
+    0 18px 50px rgba(0,0,0,.45);
+}
+
+/* 標題列 */
+#cc-scribe-panel .cc-head {
+  display: flex; gap: 6px; align-items: center; padding: 12px 12px 10px 16px;
+}
+#cc-scribe-panel .cc-head b { flex: 1; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+
+/* 按鈕：小顆玻璃膠囊 */
+#cc-scribe-panel button {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  height: 26px; padding: 0 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 500; color: rgba(255,255,255,.92);
+  display: inline-flex; align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.07) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 .5px rgba(255,255,255,.15);
+  transition: transform .25s cubic-bezier(.2,.9,.25,1.2), background .2s;
+}
+#cc-scribe-panel button:hover { background: linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.12) 100%); }
+#cc-scribe-panel button:active { transform: scale(.94); }
+#cc-scribe-panel button:focus-visible { outline: 2px solid #0A84FF; outline-offset: 2px; }
+#cc-scribe-panel #cc-hide { width: 26px; padding: 0; justify-content: center; }
+
+/* 翻譯引擎狀態：綠點＋小字 */
+#cc-status { display: flex; align-items: center; gap: 8px; margin: 0 12px 8px 16px; }
+#cc-engine {
+  flex: 1; min-width: 0; font-size: 11px; color: rgba(255,255,255,.55);
+  display: flex; align-items: center; gap: 6px;
+}
+#cc-engine::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none;
+  background: #30D158; box-shadow: 0 0 6px #30D158;
+}
+
+/* 聽寫按鈕與狀態 */
+#cc-scribe-panel #cc-asr { flex: none; }
+#cc-scribe-panel #cc-asr.cc-on {
+  background: linear-gradient(180deg, rgba(255,105,97,.85), rgba(255,69,58,.65));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 14px rgba(255,69,58,.5);
+}
+#cc-scribe-panel #cc-asr.cc-pulse { animation: cc-pulse 1.6s ease-in-out infinite; }
+@keyframes cc-pulse {
+  0%,100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 0 rgba(10,132,255,.0); }
+  50%     { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 5px rgba(10,132,255,.45); }
+}
+#cc-asrinfo { margin: -2px 16px 8px; font-size: 11px; color: #FF9F0A; }
+#cc-asrinfo:empty { display: none; }
+#cc-aiinfo { margin: -2px 16px 8px; font-size: 11px; color: #BF5AF2; }
+#cc-aiinfo:empty { display: none; }
+#cc-log .cc-zh.cc-ai { color: #fff; }
+
+/* 目前這句：內嵌一張更亮的玻璃卡片 */
+#cc-now {
+  margin: 0 10px 8px; padding: 10px 12px; border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 .5px rgba(255,255,255,.08);
+}
+#cc-now .cc-en { font-size: 13px; color: rgba(255,255,255,.6); }
+#cc-now .cc-zh { font-size: 17px; font-weight: 600; color: #FFD60A; margin-top: 3px; }
+
+/* 逐句紀錄 */
+#cc-log { padding: 2px 16px 12px; overflow-y: auto; flex: 1;
+  mask-image: linear-gradient(180deg, transparent 0, #000 12px); }  /* 上緣淡出 */
+#cc-log .cc-row { padding: 8px 0; border-bottom: .5px solid rgba(255,255,255,.10); }
+#cc-log .cc-row:last-child { border-bottom: 0; }
+#cc-log .cc-en { color: rgba(255,255,255,.5); font-size: 12px; }
+#cc-log .cc-zh { color: rgba(255,255,255,.92); margin-top: 1px; }
+
+/* 細捲軸（Apple 風格：平常幾乎看不見） */
+#cc-log::-webkit-scrollbar { width: 6px; }
+#cc-log::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 3px; }
+#cc-log::-webkit-scrollbar-track { background: transparent; }
+
+/* 收合（－）：只剩標題列 */
+#cc-scribe-panel.cc-min #cc-status,
+#cc-scribe-panel.cc-min #cc-asrinfo,
+#cc-scribe-panel.cc-min #cc-aiinfo,
+#cc-scribe-panel.cc-min #cc-now,
+#cc-scribe-panel.cc-min #cc-log { display: none; }
+
+/* 影片畫面上方的中文字幕（放上方，避免跟 YouTube 自己的英文字幕重疊） */
+#cc-zh-overlay {
+  position: absolute; top: 6%; left: 50%; transform: translateX(-50%);
+  z-index: 60; max-width: 85%; text-align: center; pointer-events: none;
+  font: 600 clamp(16px, 2.4vw, 30px)/1.4 -apple-system, "PingFang TC", sans-serif;
+  color: #ffd54f; background: rgba(0,0,0,.65); padding: 4px 12px; border-radius: 6px;
+}
+#cc-zh-overlay:empty { display: none; }
+
+
+/* 設定選「影片下方」時：放在 YouTube 英文字幕上面一點 */
+#cc-zh-overlay.pos-bottom { top: auto; bottom: 22%; }
+
+/* ===== YouTube 播放列上的小視窗按鈕：Apple 2026「液態玻璃」風格 ===== */
+.cc-pip-btn {
+  all: unset;                         /* 清掉 YouTube 按鈕的預設樣式 */
+  box-sizing: border-box;
+  width: 36px; height: 36px; margin: 0 8px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  align-self: center; vertical-align: middle; flex: none;
+  color: rgba(255,255,255,.95); cursor: pointer;
+  /* 玻璃：半透明漸層＋背景模糊 */
+  background: linear-gradient(180deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.07) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  /* 上緣反光、細邊、柔和陰影 */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 1px rgba(255,255,255,.10),
+    0 0 0 .5px rgba(255,255,255,.28),
+    0 6px 16px rgba(0,0,0,.35);
+  transition: transform .28s cubic-bezier(.2,.9,.25,1.2), background .2s, box-shadow .2s;
+}
+.cc-pip-btn svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+.cc-pip-btn:hover {
+  transform: scale(1.08);
+  background: linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.12) 100%);
+}
+.cc-pip-btn:active { transform: scale(.92); }
+.cc-pip-btn:focus-visible { outline: 2px solid #0A84FF; outline-offset: 2px; }
+/* 小視窗開著時：Apple 系統藍的玻璃 */
+.cc-pip-btn.cc-on {
+  background: linear-gradient(180deg, rgba(64,156,255,.75) 0%, rgba(10,132,255,.55) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.6),
+    0 0 0 .5px rgba(255,255,255,.35),
+    0 0 18px rgba(10,132,255,.55);
+}
+
+/* 影片上的翻譯最多 3 行，不會蓋滿畫面 */
+#cc-zh-overlay {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+#cc-zh-overlay:empty { display: none; }
+
+/* 影片上已有翻譯時：面板只顯示原文，字放大一點 */
+#cc-scribe-panel.cc-orig-only .cc-zh { display: none; }
+#cc-scribe-panel.cc-orig-only #cc-log .cc-en { color: rgba(255,255,255,.88); font-size: 13px; }
+#cc-scribe-panel.cc-orig-only #cc-now .cc-en { color: #fff; font-size: 15px; }
+
+/* 拖拉中：稍微浮起來 */
+#cc-scribe-panel.cc-dragging {
+  transform: scale(1.01);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 24px 60px rgba(0,0,0,.55);
+}
+#cc-scribe-panel .cc-head { user-select: none; touch-action: none; }
+
+/* ===== 預載翻譯 ===== */
+#cc-preinfo { display: none; margin: -2px 16px 8px; font-size: 11px; color: #64D2FF; }
+#cc-preinfo.on { display: block; }
+#cc-preinfo .cc-bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); margin-bottom: 4px; overflow: hidden; }
+#cc-preinfo .cc-bar i { display: block; height: 100%; width: 0; border-radius: 2px;
+  background: linear-gradient(90deg, #64D2FF, #0A84FF); transition: width .4s ease; }
+#cc-scribe-panel #cc-pre.cc-busy { animation: cc-pulse 1.6s ease-in-out infinite; }
+#cc-status { flex-wrap: nowrap; }
+#cc-scribe-panel #cc-pre { flex: none; }
+
+/* 預載字幕清單：可點、目前這句高亮 */
+#cc-log .cc-seg { cursor: pointer; border-radius: 8px; padding: 6px 8px; margin: 0 -8px; border-bottom: 0; transition: background .15s; }
+#cc-log .cc-seg:hover { background: rgba(255,255,255,.06); }
+#cc-log .cc-seg.cc-cur { background: rgba(10,132,255,.22); box-shadow: inset 0 0 0 .5px rgba(100,210,255,.4); }
+#cc-log .cc-ts { font-weight: 500; color: #64D2FF; margin-right: 6px; font-variant-numeric: tabular-nums; }
+
+/* 頁面上方提示泡泡（玻璃） */
+.cc-toast {
+  position: fixed; top: 18px; left: 50%; transform: translate(-50%, -20px); opacity: 0; z-index: 100000;
+  padding: 10px 18px; border-radius: 999px; color: #fff;
+  font: 600 14px/1.4 -apple-system, "PingFang TC", sans-serif;
+  background: linear-gradient(180deg, rgba(58,58,64,.7), rgba(28,28,32,.75));
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 12px 30px rgba(0,0,0,.4);
+  transition: opacity .35s, transform .35s cubic-bezier(.2,.9,.25,1.2);
+}
+.cc-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== 預載時收起用不到的狀態列（按鈕保留）===== */
+#cc-scribe-panel.cc-pre-on #cc-engine { visibility: hidden; height: 0; overflow: hidden; }
+#cc-scribe-panel.cc-pre-on #cc-status { justify-content: flex-end; }
+#cc-scribe-panel.cc-pre-on #cc-aiinfo,
+#cc-scribe-panel.cc-pre-on #cc-asrinfo { display: none; }
+
+/* ===== 影片上的字幕：可拖動 ===== */
+#cc-zh-overlay {
+  pointer-events: auto; cursor: grab; user-select: none; touch-action: none;
+  transition: box-shadow .2s;
+}
+#cc-zh-overlay:hover { box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.35); }
+#cc-zh-overlay.cc-dragging { cursor: grabbing; box-shadow: 0 0 0 1.5px #0A84FF, 0 10px 26px rgba(0,0,0,.45); }

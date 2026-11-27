@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "字幕抄寫員 Subtitle Scribe",
+  "version": "1.0.0",
+  "description": "YouTube／Instagram 雙語字幕：即時抄字幕＋翻譯、聽寫、子母畫面，並可在本機預載整支影片的精準翻譯。",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "字幕抄寫員設定",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "notifications"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://translate.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "langs.js",
+        "content.js"
+      ],
+      "css": [
+        "panel.css"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA80CY6xF5mHQasc2RjULYBAPeWnDQ8dp1TOO+AfNUJkOHVRs+XTyqV0GC8fW5CWZIsWcIRcCcF7RjTROTUOiL1jikK+y1pcgUE39AW5byT6/VSzWRGYCE38eI/udXPTWeWgtDDcFZIYBdF7bw5Wm8gqKq78VV8SeQJaSk+9+tHQxGtd22O68nzc/MusLneL/fCxVOE5yxrJiz1mcJmoptUKmxOsXBJ30pt3iS/9WwN5ynWf0o+/isRiUO/ny9W7Tdm2pTMbeOXEn2mmbvb2MDFOLGfpnIR3FS1E6Recfn6AGmdShP12mJ+jRYw3SGALAPDHIC6R35zzuWw5ioqX0Q5QIDAQAB"
+}
